@@ -8,7 +8,7 @@ public class Polynomial {
 	private double[] coefficients;
 
 	public Polynomial() {
-		this.coefficients = new double[1] 
+		this.coefficients = new double[1];
 	}
 
 	/*
@@ -23,7 +23,7 @@ public class Polynomial {
 		int max = 0;
 		for (int i = 0; i < this.coefficients.length; i++) {
 			if (this.coefficients[i] != 0) {
-				max = iף
+				max = i;
 			}
 		}
 		return max;
@@ -39,7 +39,7 @@ public class Polynomial {
 		if (n<this.coefficients.length) {
 			return this.coefficients[n];
 		}
-		
+
 		return 0.0;
 	}
 
