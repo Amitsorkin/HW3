@@ -65,8 +65,26 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int x = this.coefficients.length;
+		int y = polynomial.coefficients.length;
+		double[] new_co = new double[Math.max(x,y)];
+		if (x>y) {
+			for (int i=0; i<y ; i++){
+				new_co[i] = this.coefficients[i] + polynomial.coefficients[i];
+			}
+			for (int i=y; i<x ; i++) {
+				new_co[i] = this.coefficients[i];
+			}
+		}
+		else {
+			for (int i=0; i<x ; i++) {
+				new_co[i] = this.coefficients[i] + polynomial.coefficients[i];
+			}
+			for (int i=x; i<y ; i++) {
+				new_co[i] = polynomial.coefficients[i];
+			}
+		}
+		return new Polynomial(new_co);
 	}
 
 	/*
@@ -75,8 +93,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+
+		double[] new_co = new double[this.coefficients.length];
+		for (int i=0; i<this.coefficients.length; i++) {
+			new_co[i] = this.coefficients[i]*a;
+		}
+		return new Polynomial(new_co);
 	}
 
 	/*
