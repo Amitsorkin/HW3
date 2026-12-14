@@ -44,15 +44,21 @@ public class Polynomial {
 	}
 
 	/*
-	 * Sets the coefficient of x^n in this polynomial to c.
-	 * n may be larger than the degree: until now that coefficient was 0, and now it is c.
-	 *
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (this.coefficients.length > n) {
+			this.coefficients[n] = c;
+		}
+		else {
+		double[] new_co = new double[n+1];
+		for (int i=0; i<this.coefficients.length ; i++) {
+			new_co[i] = this.coefficients[i];
+		}
+		new_co[n] = c;
+		this.coefficients = new_co;
 	}
-
+	}
 	/*
 	 * Adds the given polynomial to this polynomial, and returns the sum as a new polynomial.
 	 *
