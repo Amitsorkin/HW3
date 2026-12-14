@@ -101,9 +101,7 @@ public class Polynomial {
 		return new Polynomial(new_co);
 	}
 
-	/*
-	 * Returns the value of this polynomial for the given x.
-	 */
+
 	public double computePolynomial(double x) {
 		double result = 0;
 		for (int i=0; i<this.coefficients.length; i++) {
@@ -120,8 +118,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		double[] new_co = new double[Math.max(1, this.coefficients.length - 1)];
+		for (int i=1; i<this.coefficients.length; i++) {
+			new_co[i-1] = i * this.coefficients[i];
+		}
+		return new Polynomial(new_co);
 	}
 
 	/*
