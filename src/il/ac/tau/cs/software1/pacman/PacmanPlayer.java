@@ -18,7 +18,7 @@ public class PacmanPlayer extends PacmanGameObject {
 		super(initialPosition);
 		addComponent(new ImageComponent("player", DEPTH));
 		addComponent(new InventoryComponent());
-		// TODO (Question 12): add an InventoryComponent to the player
+		
 	}
 
 	@Override
@@ -45,7 +45,7 @@ public class PacmanPlayer extends PacmanGameObject {
 
 		else if (other instanceof PacmanBonus) {
 			PacmanBonus bonus = (PacmanBonus) other;
-			InventoryComponent component = this.getComponent(InventoryComponent.class);
+			InventoryComponent inventoryComponent = this.getComponent(InventoryComponent.class);
 			Inventory inventory = component.getInventory();
 			
 
