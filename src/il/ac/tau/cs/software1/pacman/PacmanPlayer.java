@@ -46,7 +46,7 @@ public class PacmanPlayer extends PacmanGameObject {
 		else if (other instanceof PacmanBonus) {
 			PacmanBonus bonus = (PacmanBonus) other;
 			InventoryComponent inventoryComponent = this.getComponent(InventoryComponent.class);
-			Inventory inventory = component.getInventory();
+			Inventory inventory = inventoryComponent.getInventory();
 			
 
 			// Collect the bonus only if we can still carry it
